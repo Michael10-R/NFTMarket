@@ -1,0 +1,741 @@
+/* ========================= */
+/* FUENTE */
+/* ========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+/* ========================= */
+/* BASE */
+/* ========================= */
+
+body{
+margin:0;
+font-family:'Orbitron', sans-serif;
+background: radial-gradient(circle at top,#1a0033,#090014,#000);
+color:white;
+}
+
+/* EFECTO NEON */
+
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:linear-gradient(45deg,#6a00ff,#00f7ff,#ff00c8,#6a00ff);
+background-size:400% 400%;
+animation:neonBG 15s ease infinite;
+opacity:0.08;
+z-index:-1;
+}
+
+@keyframes neonBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+background:rgba(15,0,40,0.7);
+border-bottom:1px solid rgba(0,255,255,0.2);
+box-shadow:0 0 20px rgba(106,0,255,0.4);
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 25px;
+
+/* 🔥 FIX IMPORTANTE */
+position:relative;
+z-index:1000;
+}
+
+.logo{
+color:#00f7ff;
+font-weight:bold;
+font-size:18px;
+text-shadow:0 0 10px #00f7ff;
+}
+
+/* MENU */
+
+.navbar ul{
+list-style:none;
+margin:0;
+padding:0;
+display:flex;
+}
+
+.navbar ul li{
+position:relative;
+}
+
+.navbar ul li a{
+display:block;
+padding:18px;
+color:white;
+text-decoration:none;
+font-size:14px;
+letter-spacing:1px;
+}
+
+.navbar ul li a:hover{
+color:#00f7ff;
+text-shadow:0 0 10px #00f7ff;
+}
+
+/* DROPDOWN */
+
+.dropdown{
+display:none;
+position:absolute;
+background:rgba(10,0,30,0.9);
+min-width:160px;
+top:100%;
+left:0;
+border-radius:10px;
+border:1px solid rgba(0,255,255,0.2);
+box-shadow:0 0 20px rgba(106,0,255,0.5);
+
+/* 🔥 FIX CLAVE */
+z-index:2000;
+}
+
+.dropdown a{
+padding:12px;
+display:block;
+}
+
+.dropdown a:hover{
+background:linear-gradient(90deg,#6a00ff,#00f7ff);
+color:black;
+}
+
+.navbar ul li:hover .dropdown{
+display:block;
+}
+
+/* BOTONES */
+
+.login-btn,
+.admin-btn{
+background:linear-gradient(90deg,#ff00c8,#6a00ff);
+border:none;
+padding:10px 20px;
+border-radius:8px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+text-decoration:none;
+}
+
+.login-btn:hover,
+.admin-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #ff00ff;
+}
+
+/* TITULOS */
+
+h2{
+text-align:center;
+margin:40px 0;
+color:#b26cff;
+text-shadow:0 0 10px #6a00ff;
+}
+
+/* ========================= */
+/* PRODUCTOS */
+/* ========================= */
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+padding:30px;
+}
+
+.card{
+background:rgba(20,0,40,0.8);
+padding:20px;
+border-radius:15px;
+text-align:center;
+border:1px solid rgba(255,255,255,0.05);
+box-shadow:0 0 20px rgba(106,0,255,0.2);
+}
+
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 30px rgba(106,0,255,0.5);
+}
+
+/* IMAGEN */
+
+.card-img{
+width:100%;
+height:200px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:#0b001a;
+border-radius:10px;
+overflow:hidden;
+}
+
+.card-img img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+}
+
+.card:hover .card-img img{
+transform:scale(1.1);
+}
+
+.card-id{
+margin-top:10px;
+font-size:14px;
+color:#00f0ff;
+text-shadow: 0 0 5px #00f0ff;
+}
+
+/* TEXTO */
+
+.title{
+margin:10px 0;
+font-weight:bold;
+}
+
+.price{
+color:#c06cff;
+font-size:18px;
+margin:10px 0;
+text-shadow:0 0 8px #6a00ff;
+}
+
+.old-price{
+text-decoration:line-through;
+font-size:13px;
+opacity:0.6;
+}
+
+/* BOTON */
+
+.button{
+background:linear-gradient(90deg,#a855f7,#9333ea);
+border:none;
+padding:10px;
+width:100%;
+border-radius:8px;
+color:white;
+cursor:pointer;
+margin-top:10px;
+}
+
+.button:hover{
+box-shadow:0 0 15px #9333ea;
+}
+
+/* STOCK */
+
+.disponible{
+color:#00ff88;
+}
+
+.preorden{
+color:yellow;
+}
+
+/* ========================= */
+/* CARRUSEL */
+/* ========================= */
+
+.carousel{
+position:relative;
+width:90%;
+height:400px;
+margin:30px auto;
+overflow:hidden;
+border-radius:15px;
+
+background:rgba(20,0,40,0.8);
+border:1px solid rgba(0,255,255,0.2);
+
+box-shadow:
+0 0 20px rgba(106,0,255,0.4),
+0 0 40px rgba(0,255,255,0.1) inset;
+
+/* 🔥 IMPORTANTE */
+z-index:1;
+}
+
+/* SLIDES */
+
+.slides{
+width:100%;
+height:100%;
+position:relative;
+}
+
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0;
+transition:opacity 0.8s ease;
+}
+
+.slide.active{
+opacity:1;
+z-index:1;
+}
+
+/* IMAGEN */
+
+.slide img{
+width:100%;
+height:100%;
+object-fit:cover;
+filter:brightness(0.7);
+}
+
+/* TEXTO */
+
+.caption{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+
+font-size:40px;
+font-weight:bold;
+text-align:center;
+
+color:#00f7ff;
+
+text-shadow:
+0 0 10px #00f7ff,
+0 0 20px #6a00ff,
+0 0 30px #ff00c8;
+
+letter-spacing:2px;
+}
+
+/* BOTONES */
+
+.prev,
+.next{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+
+background:rgba(0,0,0,0.4);
+border:1px solid rgba(0,255,255,0.3);
+
+color:#00f7ff;
+font-size:30px;
+
+padding:10px 15px;
+cursor:pointer;
+
+border-radius:10px;
+
+transition:0.3s;
+}
+
+.prev{ left:15px; }
+.next{ right:15px; }
+
+.prev:hover,
+.next:hover{
+background:linear-gradient(90deg,#6a00ff,#00f7ff);
+color:black;
+box-shadow:0 0 15px #00f7ff;
+}
+
+/* INDICADORES */
+
+.indicators{
+position:absolute;
+bottom:15px;
+width:100%;
+text-align:center;
+}
+
+.dot{
+display:inline-block;
+width:12px;
+height:12px;
+
+margin:5px;
+
+border-radius:50%;
+background:rgba(255,255,255,0.3);
+
+cursor:pointer;
+transition:0.3s;
+}
+
+.dot.active{
+background:#00f7ff;
+box-shadow:0 0 10px #00f7ff;
+}
+/* ========================= */
+/* FORMULARIOS / LOGIN */
+/* ========================= */
+
+.modal{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.panel-form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.panel-item{
+background:linear-gradient(90deg,#0f172a,#0b3a4a);
+padding:15px;
+border-radius:12px;
+border:1px solid rgba(0,255,255,0.3);
+box-shadow:0 0 10px rgba(0,255,255,0.2);
+display:flex;
+flex-direction:column;
+}
+
+.panel-item label{
+color:#00f7ff;
+font-size:13px;
+margin-bottom:5px;
+}
+
+.panel-item input,
+.panel-item textarea,
+.panel-item select{
+background:transparent;
+border:none;
+outline:none;
+color:white;
+font-family:'Orbitron', sans-serif;
+}
+
+.panel-btn{
+margin-top:10px;
+padding:12px;
+background:linear-gradient(90deg,#6a00ff,#a855f7);
+border:none;
+border-radius:10px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.panel-btn:hover{
+box-shadow:0 0 20px #a855f7;
+}
+
+/* ========================= */
+/* CARRITO */
+/* ========================= */
+
+.cantidad{
+margin-top:10px;
+font-size:14px;
+color:#00f0ff;
+}
+
+/* ========================= */
+/* BUSCAR */
+/* ========================= */
+
+.admin-panel{
+display:flex;
+justify-content:center;
+margin:20px;
+}
+
+.admin-box{
+background:rgba(20,0,40,0.8);
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(106,0,255,0.3);
+}
+
+.admin-box input{
+padding:10px;
+border-radius:8px;
+border:none;
+margin-right:10px;
+}
+
+.admin-box button{
+padding:10px 15px;
+border:none;
+border-radius:8px;
+background:#6a00ff;
+color:white;
+cursor:pointer;
+}
+/* ========================= */
+/* PERFIL APP ESTILO */
+/* ========================= */
+
+.perfil-header{
+margin-top:100px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+gap:10px;
+}
+
+.perfil-avatar{
+width:90px;
+height:90px;
+border-radius:50%;
+background:linear-gradient(90deg,#6a00ff,#00f7ff);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:35px;
+font-weight:bold;
+box-shadow:0 0 20px #6a00ff;
+}
+
+.perfil-info h2{
+margin:0;
+color:white;
+}
+
+.perfil-info p{
+margin:5px 0 0;
+font-size:14px;
+opacity:0.8;
+}
+
+/* TARJETA SALUDO */
+
+.perfil-saludo{
+margin:20px;
+padding:15px;
+border-radius:15px;
+background:linear-gradient(90deg,#ff00c8,#6a00ff);
+text-align:center;
+font-weight:bold;
+box-shadow:0 0 20px rgba(255,0,200,0.4);
+}
+
+/* MENU */
+
+.perfil-menu{
+margin:20px;
+display:flex;
+flex-direction:column;
+gap:12px;
+}
+
+.perfil-item{
+padding:15px;
+border-radius:12px;
+background:rgba(20,0,40,0.8);
+text-decoration:none;
+color:white;
+display:flex;
+align-items:center;
+gap:10px;
+transition:0.3s;
+border:1px solid rgba(0,255,255,0.2);
+}
+
+.perfil-item:hover{
+background:linear-gradient(90deg,#6a00ff,#00f7ff);
+color:black;
+transform:translateX(5px);
+}
+/* ========================= */
+/* AYUDA - FORMULARIO MODERNO */
+/* ========================= */
+
+.ayuda-container{
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:90vh;
+padding:20px;
+}
+
+.ayuda-form{
+width:100%;
+max-width:500px;
+
+background:rgba(20,0,40,0.9);
+padding:30px;
+border-radius:20px;
+
+border:1px solid rgba(0,255,255,0.2);
+
+box-shadow:
+0 0 20px rgba(106,0,255,0.4),
+0 0 40px rgba(0,255,255,0.1) inset;
+
+backdrop-filter: blur(10px);
+
+animation:fadeIn 0.6s ease;
+}
+
+/* animación suave */
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* mensaje ok */
+.mensaje-ok{
+background:rgba(0,255,150,0.1);
+border:1px solid #00ff88;
+padding:10px;
+border-radius:10px;
+text-align:center;
+margin-bottom:15px;
+color:#00ff88;
+}
+
+/* textarea fix */
+.panel-item textarea{
+resize:none;
+}
+
+/* hover inputs */
+.panel-item input:focus,
+.panel-item textarea:focus{
+box-shadow:0 0 10px #00f7ff;
+}
+
+/* botón centrado */
+.ayuda-form .panel-btn{
+width:100%;
+margin-top:15px;
+font-size:15px;
+letter-spacing:1px;
+}
+
+/* botón volver */
+.back-home{
+position:absolute;
+top:20px;
+left:20px;
+text-decoration:none;
+color:#00f7ff;
+font-weight:bold;
+}
+
+.back-home:hover{
+text-shadow:0 0 10px #00f7ff;
+}
+/* ========================= */
+/* ADMIN */
+/* ========================= */
+
+.acciones{
+margin-top:10px;
+display:flex;
+justify-content:center;
+gap:10px;
+}
+
+.btn-eliminar{
+background:#ff0055;
+padding:8px 12px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+}
+
+.btn-editar{
+background:#00c3ff;
+padding:8px 12px;
+border-radius:8px;
+color:white;
+text-decoration:none;
+}
+
+.btn-eliminar:hover{
+box-shadow:0 0 10px red;
+}
+
+.btn-editar:hover{
+box-shadow:0 0 10px #00c3ff;
+}
+.logout-btn{
+background:linear-gradient(90deg,#ff004c,#ff7a00);
+}
+
+.logout-btn:hover{
+box-shadow:0 0 15px red;
+}
+/* ========================= */
+/* BOTONES NAV DERECHA */
+/* ========================= */
+
+.nav-buttons{
+display:flex;
+align-items:center;
+gap:10px; /* separación entre botones */
+}
+
+/* BOTÓN BASE UNIFICADO */
+.nav-btn{
+background:linear-gradient(90deg,#ff00c8,#6a00ff);
+border:none;
+padding:8px 15px;
+border-radius:8px;
+color:white;
+font-weight:600;
+font-family:'Orbitron', sans-serif;
+cursor:pointer;
+text-decoration:none;
+font-size:13px;
+transition:0.3s;
+}
+
+/* HOVER GENERAL */
+.nav-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #ff00ff;
+}
+
+/* BOTÓN SALIR DIFERENTE */
+.logout-btn{
+background:linear-gradient(90deg,#ff004c,#ff7a00);
+}
+
+.logout-btn:hover{
+box-shadow:0 0 15px red;
+}
+
+.error-msg{
+    text-align:center;
+    color:#ff4d4d;
+    font-size:18px;
+    margin-top:10px;
+}
+
+.acciones-login{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    margin-top:15px;
+}
+
+.login-btn{
+    text-align:center;
+    color:#00ffff;
+    text-decoration:none;
+}

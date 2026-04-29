@@ -1,0 +1,24 @@
+-------------------------
+Usuario: juan
+Email: juan@nft.com
+Asunto: Prueba
+Mensaje: Hola ayuda
+Fecha: 2026-04-01 20:31:50
+-------------------------
+Usuario: juan
+Email: juan@nft.com
+Asunto: Prueba
+Mensaje: Hola ayuda
+Fecha: 2026-04-01 20:32:23
+-------------------------
+Usuario: juan
+Email: juan@nft.com
+Asunto: Prueba
+Mensaje: Hola ayuda
+Fecha: 2026-04-01 20:32:27
+-------------------------
+Usuario: juan
+Email: juan@nft.com
+Asunto: ayuda
+Mensaje: prueba
+Fecha: 2026-04-01 20:32:43
